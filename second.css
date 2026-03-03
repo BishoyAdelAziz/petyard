@@ -1,0 +1,207 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap");
+
+#second-step {
+  display: none;
+  flex-direction: column;
+  min-height: 75vh;
+  padding-bottom: 20px;
+  padding: 0.5rem 0.7rem;
+}
+#second-step h3 {
+  color: #af2025;
+  font-weight: 700;
+}
+#second-step h4 {
+  color: #39434f;
+  margin-top: 3vh;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  line-height: 22px;
+}
+#second-step p {
+  color: #39434f;
+  margin-top: 3vh;
+  font-size: 0.8rem;
+  font-family: "Noto Sans", sans-serif;
+  font-weight: 600;
+  line-height: 22px;
+}
+#second-step ul {
+  margin-top: 1vh;
+  padding: 0.5rem 0.7rem;
+  font-family: "Poppins", sans-serif;
+}
+#second-step ul li {
+  margin-bottom: 0.5rem;
+  font-size: 0.8rem;
+  line-height: 30px;
+  color: #39434f;
+  font-weight: 600;
+}
+
+/* ── Buttons container: vertical by default (mobile) ── */
+.btns-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1vh;
+  width: 100%;
+}
+.btns-container button {
+  width: 100%;
+  border-radius: 14px;
+  padding: 1rem 0.7rem;
+}
+
+/* Cancel button */
+.btns-container .cancle {
+  background-color: transparent;
+  border: 1px solid #6c1d1f;
+  color: #6c1d1f;
+  font-weight: 600;
+}
+
+/* Confirm / Delete button */
+.btns-container .confirm {
+  background-color: #af2025;
+  color: white;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.btns-container .confirm:hover {
+  background-color: #8e1a1e;
+}
+
+.parent-container {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  justify-content: space-between;
+}
+
+/* ── Backdrop ── */
+.drawer-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  z-index: 999;
+}
+
+/* ── Bottom Drawer ── */
+.bottom-drawer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: white;
+  border-top-left-radius: 30px;
+  border-top-right-radius: 30px;
+  padding: 20px 24px 40px 24px;
+  transform: translateY(100%);
+  transition: transform 0.3s ease-out;
+  z-index: 1000;
+  box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+}
+.bottom-drawer.active {
+  transform: translateY(0);
+}
+
+.drawer-handle {
+  width: 40px;
+  height: 4px;
+  background: #e0e0e0;
+  border-radius: 2px;
+  margin: 0 auto 20px auto;
+}
+
+.drawer-content h2 {
+  font-family: "Poppins", sans-serif;
+  color: #af2025;
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  text-align: center;
+  font-weight: 600;
+}
+.drawer-content p {
+  font-family: "Poppins", sans-serif;
+  color: #39434f;
+  font-size: 0.95rem;
+  text-align: center;
+  margin-bottom: 30px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.drawer-content .btns-container {
+  gap: 12px;
+}
+
+/* ── Tablet & Desktop (≥ 768px): buttons go horizontal ── */
+@media (min-width: 768px) {
+  .drawer-content .btns-container {
+    flex-direction: row;
+    gap: 16px;
+  }
+
+  /* On horizontal layout each button takes equal width */
+  .drawer-content .btns-container button {
+    flex: 1;
+  }
+}
+
+/* ── Large screens (≥ 1024px): center all second-step content ── */
+@media (min-width: 1024px) {
+  #second-step {
+    align-items: center;
+    text-align: start;
+  }
+
+  #second-step h3,
+  #second-step h4,
+  #second-step p {
+    text-align: start;
+    max-width: 700px;
+    width: 100%;
+  }
+
+  #second-step ul {
+    text-align: left;
+    max-width: 700px;
+    width: 100%;
+  }
+
+  .parent-container {
+    align-items: center;
+    width: 100%;
+  }
+
+  /* Second-step page buttons: horizontal on large screens too */
+  .btns-container {
+    max-width: 500px;
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+  }
+}
+@media (min-width: 768px) {
+  .drawer-content .btns-container {
+    flex-direction: row;
+    gap: 16px;
+    max-width: 500px; /* ← cap the width */
+    margin: 0 auto; /* ← center it horizontally */
+  }
+
+  .drawer-content .btns-container button {
+    flex: 1;
+  }
+}
